@@ -53,14 +53,12 @@ const Login = () => {
       toast.dismiss(loadingToastId)
       // console.log('ERROR : ', error.response)
 
-      if (error.response.data.ENTER_OTP === true) {
-        navigate('/otp', { replace: true })
-      } else if (
+      if (
         error.response &&
         error.response.data &&
         error.response.data.message
       ) {
-        // Display the 'if' error message from the backend to frontend
+        // Display the error message from the backend to frontend
         const error_message = error.response.data.message
         // console.log(error_message)
         toast.error(error_message)

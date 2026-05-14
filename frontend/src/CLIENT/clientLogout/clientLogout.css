@@ -1,0 +1,18 @@
+/* Logout actions styling - keep buttons compact and centered */
+.logout-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.logout-actions .btn-compact {
+  min-width: 140px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+}
+
+/* ensure full-width overrides don't apply here */
+.logout-actions .btn-compact {
+  width: auto !important;
+}

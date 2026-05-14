@@ -4,6 +4,7 @@ import './navbar.css'
 
 // Importing all Navbar data's i.e. title,logo,links,etc
 import navbarData from './adminnavbardata'
+import LogoComponent from '../../CLIENT/navbar/LogoComponent'
 
 const AdminNavbar = () => {
   const { navbarLinks, navbarTitle, navbarImage } = navbarData
@@ -11,16 +12,8 @@ const AdminNavbar = () => {
   return (
     <nav className='navbar admin-navbar navbar-expand-xl '>
       <div className='container-fluid'>
-        <Link to='/admin' className='a'>
-          <img
-            src={navbarImage}
-            alt='Logo'
-            width={'50'}
-            className='d-sm-inline-block d-none'
-          />
-          <h4 className='h4 d-inline ' id='navbar-title-text'>
-            {navbarTitle}
-          </h4>
+        <Link to='/admin' className='a navbar-logo-link'>
+          <LogoComponent text={navbarTitle} width={48} height={48} />
         </Link>
 
         <button

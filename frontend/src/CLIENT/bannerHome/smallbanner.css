@@ -1,21 +1,125 @@
+/* ============================================
+   SMALL BANNER - MODERN & BEAUTIFUL DESIGN
+   ============================================ */
+
 .div-with-background {
-  height: 400px;
+  height: 350px;
   overflow: hidden;
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.65),
-      rgba(45, 21, 153, 0.3)
-    ),
+  background-image: linear-gradient(135deg, rgba(26, 58, 82, 0.7), rgba(37, 99, 235, 0.5)),
     url('/intothewildBanner.jpg');
-  overflow: hidden;
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: bottom;
+  background-position: center;
   background-attachment: fixed;
-  background-color: rgb(75, 129, 177);
+  background-color: var(--primary-dark);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--spacing-2xl);
+  position: relative;
+  transition: all var(--transition-slow);
+}
+
+.div-with-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(26, 58, 82, 0.6), rgba(37, 99, 235, 0.4));
+  pointer-events: none;
 }
 
 .quote-container {
   text-align: right;
-  width: auto;
-  color: white;
+  color: var(--white);
+  position: relative;
+  z-index: 10;
+  max-width: 600px;
+  animation: slideInRight 0.8s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.quote-container h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--spacing-lg) 0;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.quote-container p {
+  font-size: var(--font-size-lg);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .div-with-background {
+    height: 300px;
+    padding: var(--spacing-xl);
+  }
+
+  .quote-container h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .quote-container p {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 768px) {
+  .div-with-background {
+    height: 250px;
+    padding: var(--spacing-lg);
+    justify-content: center;
+    align-items: center;
+    background-attachment: scroll;
+  }
+
+  .quote-container {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .quote-container h2 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .quote-container p {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .div-with-background {
+    height: 200px;
+    padding: var(--spacing-md);
+  }
+
+  .quote-container h2 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .quote-container p {
+    font-size: var(--font-size-xs);
+  }
 }

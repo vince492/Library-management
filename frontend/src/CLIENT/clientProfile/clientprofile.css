@@ -1,16 +1,266 @@
-.client-dashboard-buttons button {
-  color: rgb(43, 40, 40) !important;
-  background-color: #d7f6ff54;
-  border: 1px solid rgba(0, 0, 0, 0.418) !important;
-  font-weight: bold;
-  margin-top: 15px !important;
+/* ============================================
+   CLIENT PROFILE PAGE - MODERN & BEAUTIFUL DESIGN
+   ============================================ */
+
+.client-profile-container {
+  min-height: 90vh;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--secondary-light) 100%);
 }
 
-.client-dashboard-buttons button:hover {
-  background-color: #9e9d9d91;
-  color: white !important;
+.profile-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.profile-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+  color: var(--white);
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-3xl);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.profile-header h1 {
+  font-size: var(--font-size-3xl);
+  color: var(--white);
+  margin-bottom: var(--spacing-md);
+}
+
+.profile-header p {
+  color: var(--primary-lighter);
+  font-size: var(--font-size-base);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-3xl);
+}
+
+.profile-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-base);
+}
+
+.profile-card:hover {
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(-4px);
+}
+
+.profile-card h3 {
+  font-size: var(--font-size-xl);
+  color: var(--primary-main);
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.profile-info-item {
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--neutral-light);
+}
+
+.profile-info-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--neutral-medium);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.info-value {
+  font-size: var(--font-size-lg);
+  color: var(--neutral-dark);
+  font-weight: var(--font-weight-semibold);
 }
 
 .client-dashboard-buttons {
-  margin-top: 1rem !important;
+  margin-top: var(--spacing-xl);
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.client-dashboard-buttons button {
+  flex: 1;
+  min-width: 150px;
+  padding: var(--spacing-lg);
+  border: 2px solid var(--primary-main);
+  background-color: transparent;
+  color: var(--primary-main);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-size: var(--font-size-base);
+}
+
+.client-dashboard-buttons button:hover {
+  background: linear-gradient(135deg, var(--primary-main) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.client-dashboard-buttons button:active {
+  transform: translateY(0);
+}
+
+/* Books Section */
+.profile-books-section {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.profile-books-section h3 {
+  font-size: var(--font-size-2xl);
+  color: var(--neutral-dark);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 3px solid var(--primary-main);
+  padding-bottom: var(--spacing-lg);
+}
+
+.profile-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* Stats Section */
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stat-box {
+  background: var(--white);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+}
+
+.stat-box:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary-main);
+  margin-bottom: var(--spacing-sm);
+}
+
+.stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--neutral-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .client-profile-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .profile-header {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .profile-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .profile-grid {
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .profile-card {
+    padding: var(--spacing-lg);
+  }
+
+  .client-dashboard-buttons {
+    gap: var(--spacing-md);
+  }
+
+  .client-dashboard-buttons button {
+    min-width: 120px;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .profile-books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .stat-number {
+    font-size: var(--font-size-2xl);
+  }
+
+  .profile-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-header {
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+  }
+
+  .profile-header h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .client-dashboard-buttons {
+    flex-direction: column;
+  }
+
+  .client-dashboard-buttons button {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .profile-books-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-stats {
+    grid-template-columns: 1fr;
+  }
 }

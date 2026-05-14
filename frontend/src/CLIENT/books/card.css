@@ -1,73 +1,222 @@
-/* CSS to manage all books CARD sizes and shapes */
+/* ============================================
+   BOOK CARDS - MODERN & BEAUTIFUL DESIGN
+   ============================================ */
+
+.book-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-8px);
+}
+
+.book-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+.book-card-image {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+  background: var(--neutral-light);
+}
+
+.card-img-top {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+/* Badge for new or featured books */
+.book-badge {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--accent-success) 0%, var(--accent-success-dark) 100%);
+  color: var(--white);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
 
 .card-body {
-  white-space: nowrap;
+  padding: var(--spacing-lg);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--neutral-dark);
+  margin: 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-body > p {
+  margin: 0;
+  color: var(--neutral-medium);
+  font-size: var(--font-size-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-body > p::before {
   content: 'by ';
-}
-
-.card-title {
-  width: 100%;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
 }
 
 .card-text {
-  text-overflow: ellipsis;
+  margin: 0;
+  color: var(--neutral-medium);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.card-img-top {
-  height: 400px !important;
-  width: 100% !important;
-  object-fit: cover !important;
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--neutral-light);
+  font-size: var(--font-size-sm);
+  color: var(--neutral-medium);
 }
 
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.card-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+}
+
+.card-body button {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  transition: all var(--transition-fast);
+}
+
+.btn-view {
+  background: linear-gradient(135deg, var(--primary-main) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.btn-view:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.btn-request {
+  background: var(--neutral-light);
+  color: var(--primary-main);
+  border: 2px solid var(--primary-main);
+}
+
+.btn-request:hover {
+  background: var(--primary-lighter);
+}
+
+/* Responsive Design */
 @media screen and (max-width: 1366px) {
-  .card-img-top {
-    height: 300px !important;
+  .book-card-image {
+    height: 250px;
   }
+
+  .card-title {
+    font-size: var(--font-size-base);
+  }
+
   .card-text {
-    font-size: 1rem;
+    font-size: var(--font-size-sm);
   }
 
   .card-body button {
-    font-size: 0.8rem;
-  }
-
-  .card {
-    width: 90%;
+    font-size: var(--font-size-xs);
+    padding: var(--spacing-sm);
   }
 }
 
-@media screen and (max-width: 1199px) {
-  .card-img-top {
-    height: 250px !important;
+@media screen and (max-width: 768px) {
+  .book-card-image {
+    height: 200px;
   }
-  .card-text {
-    font-size: 1rem;
+
+  .card-body {
+    padding: var(--spacing-md);
+  }
+
+  .card-title {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .book-card-image {
+    height: 180px;
+  }
+
+  .card-body {
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .card-buttons {
+    flex-direction: column;
   }
 
   .card-body button {
-    font-size: 0.8rem;
-  }
-}
-
-@media screen and (max-width: 450px) {
-  .card-img-top {
-    height: 200px !important;
-  }
-
-  .card-body button {
-    font-size: 0.6rem;
-  }
-}
-
-@media screen and (max-width: 390px) {
-  .card-img-top {
-    height: 180px !important;
+    font-size: var(--font-size-xs);
   }
 }

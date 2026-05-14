@@ -1,44 +1,264 @@
-/* HOME PAGE /LANDING PAGE CSS */
+/* ============================================
+   HOME PAGE - MODERN & BEAUTIFUL DESIGN
+   ============================================ */
 
+.home-page {
+  background: var(--neutral-lighter);
+  min-height: 100vh;
+}
+
+/* Hero/Banner Section */
+.home-hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-main) 100%);
+  color: var(--white);
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+}
+
+.home-hero h1 {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--spacing-lg);
+  color: var(--white);
+}
+
+.home-hero p {
+  font-size: var(--font-size-lg);
+  color: var(--primary-lighter);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+/* Section Styling */
+.home-section {
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.home-section-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-2xl);
+  color: var(--neutral-dark);
+  text-align: center;
+  position: relative;
+  padding-bottom: var(--spacing-lg);
+}
+
+.home-section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-main), var(--primary-dark));
+  border-radius: var(--radius-full);
+}
+
+/* Recommended Books Section */
 .home-recommended-books-div {
-  /* display: flex; */
-  /* flex-direction: row; */
-  /* flex-wrap: wrap; */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
   align-items: center;
-  margin: 1rem;
-  padding: 1rem;
-  border: 0.1rem solid #ccc;
-  border-radius: 0.5rem;
+  background: var(--white);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-base);
+  margin-bottom: var(--spacing-xl);
+  overflow: hidden;
+}
+
+.home-recommended-books-div:hover {
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(-4px);
 }
 
 .home-recommended-books-div img {
-  max-width: 10rem;
-  margin-right: 1.5rem;
+  width: 100%;
+  max-width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-base);
+}
+
+.home-recommended-books-div:hover img {
+  transform: scale(1.03);
+}
+
+.home-recommended-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
 }
 
 .home-recommended-books-div h2 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-2xl);
   margin: 0;
+  color: var(--neutral-dark);
+  font-weight: var(--font-weight-bold);
 }
 
 .home-recommended-books-div h3 {
-  font-size: 1.2rem;
+  font-size: var(--font-size-lg);
   margin: 0;
+  color: var(--neutral-medium);
+  font-weight: var(--font-weight-medium);
 }
 
 .home-recommended-books-div p {
-  margin: 1rem 0 0 0;
+  margin: 0;
+  color: var(--neutral-medium);
+  font-size: var(--font-size-base);
+  line-height: 1.8;
 }
 
-@media (max-width: 768px) {
+.home-book-meta {
+  display: flex;
+  gap: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--neutral-light);
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.meta-label {
+  font-size: var(--font-size-sm);
+  color: var(--neutral-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.meta-value {
+  font-size: var(--font-size-lg);
+  color: var(--primary-main);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Books Grid */
+.home-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-3xl);
+}
+
+/* View More Button */
+.home-view-more {
+  text-align: center;
+  margin-top: var(--spacing-2xl);
+}
+
+.home-view-more button {
+  background: linear-gradient(135deg, var(--primary-main) 0%, var(--primary-dark) 100%);
+  color: var(--white);
+  padding: var(--spacing-lg) var(--spacing-3xl);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.home-view-more button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
   .home-recommended-books-div {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: 1fr;
   }
 
   .home-recommended-books-div img {
     max-width: 100%;
-    margin-right: 0;
-    margin-bottom: 1rem;
+  }
+
+  .home-section {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .home-hero h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .home-hero p {
+    font-size: var(--font-size-base);
+  }
+
+  .home-section {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .home-section-title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .home-recommended-books-div {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .home-books-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .home-book-meta {
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero {
+    padding: var(--spacing-xl) var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .home-hero h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .home-section {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .home-recommended-books-div {
+    padding: var(--spacing-md);
+  }
+
+  .home-books-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .home-view-more button {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
   }
 }

@@ -87,17 +87,10 @@ const Signup = () => {
       setTextField(Empty_Form_Field)
       setLoading(false)
 
-      if (response.data.GOTO_LOGIN == true) {
-        navigate('/login', { replace: true })
-        toast('Account Already Exists , You can Login ! ', {
-          icon: 'ℹ️',
-        })
-      } else {
-        navigate('/otp', { replace: true })
-        toast(response.data.message, {
-          icon: 'ℹ️',
-        })
-      }
+      navigate('/login', { replace: true })
+      toast('Account created successfully! You can now login.', {
+        icon: 'ℹ️',
+      })
     } catch (error) {
       console.log(error)
       console.log(error.response)

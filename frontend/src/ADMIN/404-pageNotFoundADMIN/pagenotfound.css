@@ -20,6 +20,6 @@ p {
 
 #admin-pagenotfound-btn {
   text-decoration: none;
-  color: white;
-  background-color: black;
+  color: var(--white);
+  background-color: var(--primary-dark);
 }

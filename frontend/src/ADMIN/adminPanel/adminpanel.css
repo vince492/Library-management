@@ -2,9 +2,9 @@
   text-decoration: none;
   color: black;
 }
-.adminpanel-container a:hover {
-  text-decoration: none;
-  color: white;
+  .adminpanel-container a:hover {
+    text-decoration: none;
+    color: var(--white);
 }
 
 .card-admin {
@@ -21,7 +21,7 @@
 
 .card-admin:hover {
   background-color: rgba(160, 173, 243, 0.863) !important;
-  color: white;
+  color: var(--white);
 }
 
 .adminpanel-container {
@@ -35,5 +35,5 @@
 
 .card-admin-icon:hover {
   font-size: 3rem;
-  color: white;
+  color: var(--white);
 }

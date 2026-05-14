@@ -1,210 +1,256 @@
-/* LOCAL CSS Variables */
+/* ============================================
+   SIGNUP PAGE - MINIMAL CENTERED DESIGN
+   ============================================ */
+
 .signup-maindiv {
-  --color-login-button: #4c77af;
-  --color-login-button-hover: #6fa0e0;
-  --color-font-primary: black;
-  --color-font-secondary: white;
-
-  --color-faded: #555;
-  --color-faded-white: rgb(202, 202, 202);
-
-  --color-signup-button: rgb(72, 177, 98);
-  --color-signup-button-hover: rgb(99, 190, 148);
-
-  --color-background: rgb(253, 252, 234);
-}
-
-/* <-----------------------------------------------------------------> */
-
-/* Main DIV ko CSS */
-.signup-maindiv {
-  width: 100%;
-  max-width: 40rem;
-  margin: 1rem auto;
-  box-shadow: 0 0 10px rgb(168, 168, 168);
-  border-radius: 5px;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: var(--color-background);
-}
-
-/* Upper Div (signup text) ko CSS */
-.signup-upperdiv h1 {
-  text-align: center;
-  font-size: 3rem;
-}
-
-/* <-----------------------------------------------------------------> */
-
-/* Middle Div CSS */
-.signup-middlediv {
-  margin-top: 2rem;
-  text-align: center;
-}
-
-/* Flex boxing the FORM */
-.first-row-form,
-.password-main-div {
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+  /* background: var(--neutral-lighter); */
+  max-width: 100vw;
 }
 
-.username-field-div {
-  margin-right: 0.5rem;
-  width: 300px;
+/* Upper Div - Header */
+.signup-upperdiv {
+  background: transparent;
+  padding: 0;
+  text-align: center;
+  color: var(--neutral-dark);
+  margin-bottom: var(--spacing-2xl);
+  width: 100%;
+  max-width: 480px;
 }
 
-.email-field-div {
-  margin-right: 0.5rem;
+.signup-upperdiv h1 {
+  font-size: var(--font-size-3xl);
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.6px;
+}
+
+.signup-upperdiv p {
+  display: none;
+}
+
+/* Middle Div - Form */
+.signup-middlediv {
+  padding: 0;
+  max-width: 480px;
   width: 100%;
 }
 
-.password-div-first {
-  margin-right: 0.5rem;
+.signup-middlediv form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
 }
 
-/* InputFields Labels CSS */
+/* Form Row */
+.first-row-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.password-main-div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+/* Field Container */
+.username-field-div,
+.email-field-div,
+.phone-field-div,
+.password-div-first,
+.password-div-second {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.email-field-div,
+.phone-field-div {
+  grid-column: 1 / -1;
+}
+
+/* Labels - hide them */
 .signup-middlediv label {
-  display: block;
-  font-size: 1.3rem;
-  text-align: left;
-  margin-top: 2rem;
+  display: none;
 }
 
-/* Input Fields CSS (Username,Password) */
-.signup-middlediv input {
-  display: block;
+/* Input Fields */
+.signup-middlediv input,
+.signup-middlediv textarea,
+.signup-middlediv select {
   width: 100%;
-  padding: 0.8rem 1rem;
-  margin-top: 0.5rem;
-  border: 1px solid var(--color-faded-white);
-  border-radius: 0.5rem;
-  font-size: 1.3rem;
-  text-align: left;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid var(--neutral-light);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-primary);
+  transition: none;
+  /* background: var(--neutral-lighter); */
+  color: var(--neutral-dark);
 }
 
-/* PhoneNumber Input Field ko UP/DOWN ARROW remove gareko  */
+.signup-middlediv input:focus,
+.signup-middlediv textarea:focus,
+.signup-middlediv select:focus {
+  border-color: var(--neutral-dark);
+  /* background: var(--white); */
+  box-shadow: 0 0 0 3px rgba(19, 16, 16, 0.08);
+  outline: none;
+}
+
+.signup-middlediv input::placeholder {
+  color: var(--neutral-medium);
+}
+
+/* Remove number spinner */
 input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
-/* signup Button CSS */
-.signup-middlediv button {
-  width: auto;
-  padding: 0.5rem 1rem;
-  margin-top: 2rem;
-  background-color: var(--color-login-button);
-  color: var(--color-font-secondary);
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 1.3rem;
-  cursor: pointer;
-  box-shadow: 0px 0px 5px black;
-}
-
-/* signup Button HOVER Effect */
-.signup-middlediv button:hover {
-  background-color: var(--color-login-button-hover);
-}
-
-/* button CLICK huda Effect */
-button:active {
-  translate: 0 1px;
-}
-
-/* <-----------------------------------------------------------------> */
-
-/* Lower Div ko CSS (Forgot password && signup button) */
-.signup-lowerdiv {
-  display: flex;
-  width: auto;
-  justify-content: center;
-  align-items: baseline;
-}
-
-/* 'Already have an Account' text CSS  */
-.signup-lowerdiv p {
-  font-weight: bold;
-  font-style: italic;
-  margin-right: 1rem;
-}
-
-/* Signup Button CSS */
-.signup-lowerdiv button {
-  padding: 0.5rem 1rem;
-  background-color: var(--color-signup-button);
-  color: var(--color-font-secondary);
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 1.3rem;
-  cursor: pointer;
-  box-shadow: 0px 0px 5px black;
-}
-
-.signup-lowerdiv button:hover {
-  background-color: var(--color-signup-button-hover);
-  cursor: pointer;
-}
-
-/* <-----------------------------------------------------------------> */
-
-/* CSS for responsiveness */
-
-@media (max-width: 480px) {
-  /* Main DIV CSS */
-  .signup-maindiv {
-    margin: 5rem auto;
-  }
-
-  /* signup Text CSS */
-  .signup-upperdiv h1 {
-    font-size: 3rem;
-  }
-
-  /* Input Fields CSS */
-  .signup-middlediv input[type='text'] {
-    margin-bottom: 2rem;
-  }
-
-  /* signup Button CSS */
-  .signup-middlediv button {
-    margin-top: 1rem;
-  }
-
-  /* Lower Div CSS ( contains forgot password && signup) */
-  .signup-lowerdiv {
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    margin-top: 1.5rem;
-  }
-}
-
-/* User a/c created SUCCESS || FAIL  */
-#p-success {
-  color: green;
-}
-
-#p-fail {
-  color: red;
-}
-
-/* FOR TOGGELING PASSWORD  */
-
-/* In your CSS file or component's style */
+/* Password Field Container */
 .password-field {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .password-field input {
-  padding-right: 30px; /* Adjust the value based on the icon size and spacing */
+  padding-right: var(--spacing-3xl);
 }
 
 .password-field span {
   position: absolute;
-  top: 50%;
-  right: 20px; /* Adjust the value based on the icon size and spacing */
-  transform: translateY(-50%);
-  font-size: 25px;
+  right: var(--spacing-lg);
+  color: var(--neutral-dark);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  display: flex;
+  align-items: center;
+  transition: none;
+}
+
+.password-field span:hover {
+  color: var(--neutral-dark);
+}
+
+/* Submit Button */
+.signup-middlediv button[type='submit'] {
+  display: block;
+  margin: var(--spacing-lg) auto 0;
+  min-width: 160px;
+  max-width: 320px;
+  background: var(--neutral-dark);
+  color: var(--white);
+  padding: 0.6rem 1.2rem;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: none;
+}
+
+.signup-middlediv button[type='submit']:hover {
+  background: var(--black-900);
+}
+
+.signup-middlediv button[type='submit']:active {
+  background: var(--black-900);
+}
+
+/* Lower Div - Links */
+.signup-lowerdiv {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg) 0 0 0;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  max-width: 480px;
+  width: 100%;
+}
+
+.signup-lowerdiv p {
+  font-weight: var(--font-weight-medium);
+  color: var(--neutral-dark);
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.signup-lowerdiv button {
+  background: var(--accent-success);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: none;
+  margin: 0 !important;
+}
+
+.signup-lowerdiv button:hover {
+  background: var(--accent-success-dark);
+}
+
+/* Success/Error Messages */
+#p-success {
+  color: var(--accent-success);
+  font-weight: var(--font-weight-semibold);
+}
+
+#p-fail {
+  color: var(--accent-error);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .signup-maindiv {
+    padding: var(--spacing-md);
+  }
+
+  .signup-middlediv {
+    padding: 0;
+  }
+
+  .signup-upperdiv h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .first-row-form,
+  .password-main-div {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .email-field-div,
+  .phone-field-div {
+    grid-column: 1;
+  }
+
+  .signup-lowerdiv {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .signup-lowerdiv button {
+    width: auto;
+  }
+
+  .signup-lowerdiv p {
+    width: 100%;
+    text-align: center;
+  }
 }

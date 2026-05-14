@@ -1,0 +1,14 @@
+/* Admin logout compact buttons */
+.logout-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.logout-actions .btn-compact {
+  min-width: 160px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  width: auto !important;
+}

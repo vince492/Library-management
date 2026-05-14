@@ -2,6 +2,7 @@ import React from 'react'
 import { backend_server } from '../../main'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
+import './clientLogout.css'
 import { useLoginState } from '../../LoginState'
 
 const ClientLogout = () => {
@@ -38,13 +39,15 @@ const ClientLogout = () => {
 
           <h3 className='h3'>are you sure, you want to Logout ? </h3>
 
-          <button className='btn btn-success mx-5 my-3' onClick={handleLogout}>
-            Yes
-          </button>
+          <div className='logout-actions'>
+            <button className='btn btn-success btn-compact' onClick={handleLogout}>
+              Yes
+            </button>
 
-          <button className='btn btn-secondary' onClick={() => navigate(-1)}>
-            Go Back
-          </button>
+            <button className='btn btn-secondary btn-compact' onClick={() => navigate(-1)}>
+              Go Back
+            </button>
+          </div>
         </div>
       </div>
     </div>

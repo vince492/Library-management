@@ -1,6 +1,7 @@
-const navbarTitle = 'Library Management System'
+const navbarTitle = 'ReadHub'
 
-const navbarImage = `/book-min.png`
+// Logo is now handled by LogoComponent with animation
+// const navbarImage = `/book-min.png`
 
 const navbarLinks = [
   {
@@ -46,7 +47,6 @@ const navbarLinksIsAuthenticated = [
 export default {
   navbarLinks,
   navbarTitle,
-  navbarImage,
   navbarLinksNotAuthenticated,
   navbarLinksIsAuthenticated,
 }

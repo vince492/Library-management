@@ -1,0 +1,147 @@
+/* Logo Container */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.logo-container:hover {
+  transform: scale(1.05);
+}
+
+/* Animated Logo SVG */
+.animated-logo {
+  filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.15));
+  transition: all var(--transition-base);
+}
+
+.logo-container:hover .animated-logo {
+  filter: drop-shadow(0 4px 16px rgba(37, 99, 235, 0.3));
+}
+
+/* Book pages animation */
+.book-page {
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+
+.left-page {
+  animation: pageFlip 3s ease-in-out infinite;
+}
+
+.right-page {
+  animation: pageFlip 3s ease-in-out infinite;
+  animation-delay: 0.15s;
+}
+
+/* Flip animation for pages */
+@keyframes pageFlip {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: rotateY(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* Dots animation */
+.dot {
+  animation: dotPulse 2s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.dot-1 {
+  animation-delay: 0s;
+}
+
+.dot-2 {
+  animation-delay: 0.2s;
+}
+
+.dot-3 {
+  animation-delay: 0.4s;
+}
+
+.dot-4 {
+  animation-delay: 0.1s;
+}
+
+.dot-5 {
+  animation-delay: 0.3s;
+}
+
+.dot-6 {
+  animation-delay: 0.5s;
+}
+
+/* Pulse animation for dots */
+@keyframes dotPulse {
+  0%,
+  100% {
+    r: 2px;
+    opacity: 0.5;
+  }
+  50% {
+    r: 3px;
+    opacity: 1;
+  }
+}
+
+/* Star animation */
+.star {
+  animation: starSpin 4s linear infinite;
+  transform-origin: 50px 24px;
+}
+
+@keyframes starSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Logo text */
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: 0.8px;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-family: var(--font-family-display);
+}
+
+.logo-container:hover .logo-text {
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+/* Responsive - hide logo text on small screens */
+@media (max-width: 768px) {
+  .logo-text {
+    display: none;
+  }
+
+  .animated-logo {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Show on hover for small screens */
+@media (max-width: 768px) {
+  .logo-container:hover .logo-text {
+    display: inline;
+  }
+}

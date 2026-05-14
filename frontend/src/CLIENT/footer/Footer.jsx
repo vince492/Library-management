@@ -11,21 +11,21 @@ const Footer = () => {
             <h5 className='h5 mt-3'>Info</h5>
             <ul className='list-unstyled'>
               <li>Email: info@library.com</li>
-              <li>Phone: +977-9801234568</li>
-              <li>Address: Kathmandu,Nepal</li>
+              <li>Phone: +977-999999999</li>
+              <li>Address: Mohali</li>
             </ul>
           </div>
           <div className='col-md-4'>
             <h5 className='h5 mt-3'>Links</h5>
             <ul className='list-unstyled'>
               <li>
-                <Link to='/'>Home</Link>
+                <Link style={{color:'white'}} to='/'>Home</Link>
               </li>
               <li>
-                <Link to='/books'>Books</Link>
+                <Link style={{color:'white'}} to='/books'>Books</Link>
               </li>
               <li>
-                <Link to='/about'>About Us</Link>
+                <Link style={{color:'white'}} to='/about'>About Us</Link>
               </li>
             </ul>
           </div>
@@ -33,10 +33,10 @@ const Footer = () => {
             <h5 className='h5 mt-3'>Legal</h5>
             <ul className='list-unstyled'>
               <li>
-                <Link to='/about'>Privacy Policy</Link>
+                <Link style={{color:'white'}} to='/about'>Privacy Policy</Link>
               </li>
               <li>
-                <Link to='/about'>Terms of Service</Link>
+                <Link style={{color:'white'}} to='/about'>Terms of Service</Link>
               </li>
             </ul>
           </div>

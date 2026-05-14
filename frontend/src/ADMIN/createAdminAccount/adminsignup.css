@@ -21,11 +21,11 @@
   width: 100%;
   max-width: 40rem;
   margin: 1rem auto;
-  box-shadow: 0 0 10px rgb(168, 168, 168);
+  /* box-shadow: 0 0 10px rgb(168, 168, 168); */
   border-radius: 5px;
   padding: 20px;
   font-family: Arial, sans-serif;
-  background: var(--color-background);
+  /* background: var(--color-background); */
 }
 
 /* Upper Div (signup text) ko CSS */

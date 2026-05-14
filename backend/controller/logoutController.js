@@ -1,5 +1,5 @@
 const postLogout = (req, res) => {
-  const cookiesToClear = ['access-cookie', 'otp-cookie', 'refresh-cookie']
+  const cookiesToClear = ['access-cookie', 'refresh-cookie']
 
   // Loop through the array of cookie names and clear each one
   cookiesToClear.forEach((cookieName) => {

@@ -1,159 +1,235 @@
-/* LOCAL CSS Variables */
+/* ============================================
+   LOGIN PAGE - MODERN & BEAUTIFUL DESIGN
+   ============================================ */
+
 .login-maindiv {
-  --color-login-button: #4c77af;
-  --color-login-button-hover: #6fa0e0;
-  --color-font-primary: black;
-  --color-font-secondary: white;
-
-  --color-faded: #555;
-  --color-faded-white: rgb(202, 202, 202);
-
-  --color-signup-button: rgb(72, 177, 98);
-  --color-signup-button-hover: rgb(99, 190, 148);
-
-  --color-background: rgb(253, 252, 234);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+  background: #ffffff;
 }
 
-/* <-----------------------------------------------------------------> */
-
-/* Main DIV ko CSS */
-.login-maindiv {
+.login-container {
   width: 100%;
-  max-width: 30rem;
-  margin: 5.5rem auto;
-  box-shadow: 0 0 10px rgb(168, 168, 168);
-  border-radius: 5px;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: var(--color-background);
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
-/* Upper Div (Login text) ko CSS */
+/* Upper Div - Header */
+.login-upperdiv {
+  background: transparent;
+  padding: 0;
+  text-align: center;
+  color: var(--neutral-dark);
+  margin-bottom: var(--spacing-2xl);
+  width: 100%;
+  max-width: 480px;
+}
+
 .login-upperdiv h1 {
-  text-align: center;
-  font-size: 3rem;
+  font-size: var(--font-size-3xl);
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.6px;
 }
 
-/* <-----------------------------------------------------------------> */
+.login-upperdiv p {
+  display: none;
+}
 
-/* Middle Div CSS */
+/* Middle Div - Form */
 .login-middlediv {
-  margin-top: 2rem;
-  text-align: center;
-}
-
-/* Input Fields CSS (Username,Password) */
-.login-middlediv input {
-  display: block;
+  padding: 0;
+  max-width: 480px;
   width: 100%;
-  padding: 10px;
-  margin-top: 1rem;
-  border: 1px solid var(--color-faded-white);
-  border-radius: 0.5rem;
-  font-size: 1.3rem;
-  text-align: left;
 }
 
-/* Login Button CSS */
-.login-middlediv button {
-  width: auto;
-  padding: 0.5rem 1rem;
-  margin-top: 2rem;
-  background-color: var(--color-login-button);
-  color: var(--color-font-secondary);
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 1.3rem;
+.login-middlediv form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Input Fields */
+.login-middlediv input,
+.login-middlediv textarea,
+.login-middlediv select {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid var(--neutral-light);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-primary);
+  transition: none;
+  background: #ffffff;
+  color: var(--neutral-dark);
+}
+
+.login-middlediv input:focus,
+.login-middlediv textarea:focus,
+.login-middlediv select:focus {
+  border-color: var(--neutral-dark);
+  /* background: var(--white); */
+  box-shadow: 0 0 0 3px rgba(19, 16, 16, 0.08);
+  outline: none;
+}
+
+.login-middlediv input::placeholder {
+  color: var(--neutral-medium);
+}
+
+/* Password Field Container */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: var(--spacing-3xl);
+}
+
+.password-field span {
+  position: absolute;
+  right: var(--spacing-lg);
+  color: var(--neutral-dark);
   cursor: pointer;
-  box-shadow: 0px 0px 5px black;
+  font-size: var(--font-size-lg);
+  display: flex;
+  align-items: center;
+  transition: none;
 }
 
-/* Login Button HOVER Effect */
-.login-middlediv button:hover {
-  background-color: var(--color-login-button-hover);
+.password-field span:hover {
+  color: var(--neutral-dark);
 }
 
-/* button CLICK huda Effect */
-button:active {
-  translate: 0 1px;
+/* Submit Button */
+.login-middlediv button[type='submit'] {
+  display: block;
+  margin: var(--spacing-lg) auto 0;
+  min-width: 160px;
+  max-width: 320px;
+  background: var(--neutral-dark);
+  color: var(--white);
+  padding: 0.6rem 1.2rem;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: none;
 }
 
-/* <-----------------------------------------------------------------> */
+.login-middlediv button[type='submit']:hover {
+  background: var(--black-900);
+}
 
-/* Lower Div ko CSS (Forgot password && signup button) */
+.login-middlediv button[type='submit']:active {
+  background: var(--black-900);
+}
+
+/* Lower Div - Links */
 .login-lowerdiv {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg) 0 0 0;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-/* ForgotPassword ? CSS */
 .login-lowerdiv a {
+  color: var(--neutral-dark);
   text-decoration: none;
-  font-size: 1.2rem;
-  color: var(--color-faded);
-  border-bottom: 2px solid rgba(80, 80, 80, 0.205);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: none;
 }
 
-.login-lowerdiv #signupbtn-link {
-  border: none;
+.login-lowerdiv a:hover {
+  color: var(--neutral-dark);
 }
 
-/* Signup Button CSS */
+#signupbtn-link {
+  margin-left: 0;
+}
+
 .login-lowerdiv button {
+  background: var(--accent-success);
+  color: var(--white);
   padding: 0.5rem 1rem;
-  background-color: var(--color-signup-button);
-  color: var(--color-font-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
   border: none;
-  border-radius: 0.5rem;
-  font-size: 1.3rem;
+  border-radius: var(--radius-lg);
   cursor: pointer;
-  box-shadow: 0px 0px 5px black;
+  transition: none;
+  margin: 0 !important;
 }
 
 .login-lowerdiv button:hover {
-  background-color: var(--color-signup-button-hover);
-  cursor: pointer;
+  background: var(--accent-success-dark);
 }
 
-/* <-----------------------------------------------------------------> */
-
-/* CSS for responsiveness */
-
-@media (max-width: 480px) {
-  /* Main DIV CSS */
-  .login-maindiv {
-    margin: 5rem auto;
-  }
-
-  /* Login Text CSS */
-  .login-upperdiv h1 {
-    font-size: 3rem;
-  }
-
-  /* Input Fields CSS */
-  .login-middlediv input[type='text'] {
-    margin-bottom: 2rem;
-  }
-
-  /* Login Button CSS */
-  .login-middlediv button {
-    margin-top: 1rem;
-  }
-
-  /* Lower Div CSS ( contains forgot password && signup) */
-  .login-lowerdiv {
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: center;
-    margin-top: 1.5rem;
-  }
-}
-
-/* Login FAIL or SUCCESS PROMPT CSS */
+/* Success/Error Messages */
 #p-success {
-  color: green;
+  color: var(--accent-success);
+  font-weight: var(--font-weight-semibold);
 }
+
 #p-fail {
-  color: red;
+  color: var(--accent-error);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .login-maindiv {
+    padding: var(--spacing-md);
+  }
+
+  .login-container {
+    max-width: 100%;
+  }
+
+  .login-upperdiv {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .login-upperdiv h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .login-middlediv {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .login-lowerdiv {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--spacing-md);
+  }
+
+  #signupbtn-link {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .login-lowerdiv button {
+    width: 100%;
+  }
+
+  .login-lowerdiv a {
+    text-align: center;
+    width: 100%;
+  }
 }

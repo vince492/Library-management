@@ -12,6 +12,9 @@ import UserSignin from './UserIsNotLoggedIn'
 // navbar search option
 import NavbarSearch from './NavbarSearch'
 
+// Animated logo component
+import LogoComponent from './LogoComponent'
+
 import { useLoginState } from '../../LoginState'
 
 const Navbar = () => {
@@ -19,21 +22,13 @@ const Navbar = () => {
 
   const userLoginState = useLoginState()
 
-  const { navbarLinks, navbarTitle, navbarImage } = navbarData
+  const { navbarLinks, navbarTitle } = navbarData
 
   return (
     <nav className='navbar navbar-expand-xl '>
       <div className='container-fluid'>
-        <Link to='/' className='a'>
-          <img
-            src={navbarImage}
-            alt='Logo'
-            width={'50'}
-            className='d-sm-inline-block d-none'
-          />
-          <h4 className='h4 d-inline ' id='navbar-title-text'>
-            {navbarTitle}
-          </h4>
+        <Link to='/' className='a navbar-logo-link'>
+          <LogoComponent />
         </Link>
 
         <button

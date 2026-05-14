@@ -1,21 +1,247 @@
+/* ============================================
+   FORGOT PASSWORD PAGE - MODERN & BEAUTIFUL DESIGN
+   ============================================ */
+
 .recover-password-div {
-  --color-font-secondary: white;
-  --color-signup-button: rgb(72, 177, 98);
-  --color-signup-button-hover: rgb(99, 190, 148);
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--secondary-light) 100%);
 }
 
+.recover-password-container {
+  width: 100%;
+  max-width: 500px;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2xl);
+  overflow: hidden;
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recover-header {
+  background: linear-gradient(135deg, var(--accent-warning) 0%, var(--accent-warning) 100%);
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  text-align: center;
+  color: var(--white);
+}
+
+.recover-header h1 {
+  font-size: var(--font-size-2xl);
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--white);
+  font-weight: var(--font-weight-bold);
+}
+
+.recover-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--font-size-base);
+}
+
+.recover-content {
+  padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+.recover-password-div form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Input Fields */
+.recover-password-div input,
+.recover-password-div select {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid var(--neutral-light);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-primary);
+  transition: all var(--transition-base);
+  background: var(--neutral-lighter);
+}
+
+.recover-password-div input:focus,
+.recover-password-div select:focus {
+  border-color: var(--accent-warning);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.recover-password-div input::placeholder {
+  color: var(--neutral-medium);
+}
+
+/* Form Steps */
+.recover-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.step-label {
+  font-weight: var(--font-weight-bold);
+  color: var(--neutral-dark);
+  font-size: var(--font-size-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--accent-warning) 0%, var(--accent-warning) 100%);
+  color: var(--white);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+/* Buttons Container */
 .recover-password-div button {
-  padding: 0.5rem 1rem;
-  background-color: var(--color-signup-button);
-  color: var(--color-font-secondary);
+  width: 100%;
+  padding: var(--spacing-lg);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
   border: none;
-  border-radius: 0.5rem;
-  font-size: 1rem;
+  border-radius: var(--radius-lg);
   cursor: pointer;
-  box-shadow: 0px 0px 5px black;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+  background: linear-gradient(135deg, var(--accent-success) 0%, var(--accent-success-dark) 100%);
+  color: var(--white);
+  margin-top: var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
 }
 
-.recover-password-div button:hover {
-  background-color: var(--color-signup-button-hover);
-  cursor: pointer;
+.recover-password-div button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width var(--transition-base), height var(--transition-base);
+}
+
+.recover-password-div button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(20, 184, 166, 0.4);
+}
+
+.recover-password-div button:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.recover-password-div button:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.recover-password-div button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Info/Alert Messages */
+.recover-info {
+  background: var(--primary-lighter);
+  border-left: 4px solid var(--primary-main);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  color: var(--primary-dark);
+}
+
+/* Links */
+.recover-password-div a {
+  color: var(--primary-main);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  transition: all var(--transition-fast);
+}
+
+.recover-password-div a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Back to Login Link */
+.back-to-login {
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-lg) 0;
+  border-top: 1px solid var(--neutral-light);
+}
+
+.back-to-login a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--primary-main);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+}
+
+.back-to-login a:hover {
+  gap: var(--spacing-lg);
+  color: var(--primary-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .recover-password-div {
+    padding: var(--spacing-md);
+  }
+
+  .recover-password-container {
+    max-width: 100%;
+  }
+
+  .recover-header {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .recover-header h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .recover-content {
+    padding: var(--spacing-2xl) var(--spacing-lg);
+  }
+
+  .recover-password-div form {
+    gap: var(--spacing-md);
+  }
+
+  .recover-step {
+    margin-bottom: var(--spacing-lg);
+  }
 }

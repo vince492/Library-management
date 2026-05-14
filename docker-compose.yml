@@ -1,11 +1,17 @@
 version: "3"
 services:
-  # mongodb:
-  #   image: "mongo:6.0.6"
-  #   volumes:
-  #     - data:/data/db
+  mongodb:
+    image: "mongo:6.0.6"
+    container_name: library-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: librarymgmtsystem
   backend:
     build: ./backend
+    container_name: library-backend
     ports:
       - "5000:5000"
     env_file:
@@ -14,8 +20,8 @@ services:
       - logs:/app/logs
       - ./backend:/app
       - /app/node_modules
-    # depends_on:
-    #   - mongodb
+    depends_on:
+      - mongodb
   frontend:
     build: ./frontend
     ports:
